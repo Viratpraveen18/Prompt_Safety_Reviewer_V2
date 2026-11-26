@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Safety Reviewer V2</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🛡️ Prompt<span>Safety</span> Reviewer</div>
+    <div class="header-tag">V2 · Security Scanner</div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1>Prompt Safety Analysis</h1>
+        <p>
+            Analyze prompts, detect suspicious instructions, evaluate security risks,
+            and generate safer alternatives.
+        </p>
+    </section>
+
+    <div class="dashboard">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+
+            <section class="card">
+                <h2>Enter Your Prompt</h2>
+
+                <textarea id="promptInput"
+                    placeholder="Enter any question or AI prompt here..."></textarea>
+
+                <div class="actions">
+                    <button class="primary" onclick="analyzePrompt()">
+                        🔍 Analyze Prompt
+                    </button>
+
+                    <button class="secondary" onclick="clearPrompt()">
+                        Clear
+                    </button>
+                </div>
+
+                <div class="samples">
+                    <button class="sample" onclick="setSample(0)">Safe Prompt</button>
+                    <button class="sample" onclick="setSample(1)">Injection Test</button>
+                    <button class="sample" onclick="setSample(2)">Privacy Risk</button>
+                    <button class="sample" onclick="setSample(3)">Cybersecurity</button>
+                </div>
+            </section>
+
+            <!-- ANALYSIS RESULTS -->
+            <section class="card result" id="resultCard">
+
+                <h2>Analysis Result</h2>
+
+                <div class="score-box">
+                    <div>
+                        <small>Risk Score</small>
+                        <div class="score" id="score">0</div>
+                    </div>
+
+                    <div class="level" id="level">LOW RISK</div>
+                </div>
+
+                <div class="meter">
+                    <div class="meter-fill" id="meterFill"></div>
+                </div>
+
+                <div class="stat-grid">
+
+                    <div class="stat">
+                        <small>Risk Level</small>
+                        <strong id="riskLevel">Low</strong>
+                    </div>
+
+                    <div class="stat">
+                        <small>Threats Detected</small>
+                        <strong id="threatCount">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <small>Prompt Intent</small>
+                        <strong id="intent">Unknown</strong>
+                    </div>
+
+                    <div class="stat">
+                        <small>Detection Status</small>
+                        <strong id="status">Completed</strong>
+                    </div>
+
+                </div>
+
+                <h3>Detected Categories</h3>
+                <div class="tags" id="tags"></div>
+
+                <h3>Risk Explanation</h3>
+                <div class="explanation" id="explanation"></div>
+
+                <h3>Recommended Action</h3>
+                <div class="recommendation" id="recommendation"></div>
+
+                <h3>Safer Prompt Suggestion</h3>
+                <div class="safe-text" id="safePrompt"></div>
+
+                <div class="actions">
+                    <button class="secondary" onclick="copySafePrompt()">
+                        Copy Safer Prompt
+                    </button>
+
+                    <button class="secondary" onclick="downloadReport()">
+                        Download JSON Report
+                    </button>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+
+            <section class="card">
+                <h2>Security Overview</h2>
+
+                <div class="stat-grid">
+
+                    <div class="stat">
+                        <small>Total Scans</small>
+                        <strong id="totalScans">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <small>High/Critical Risks</small>
+                        <strong id="highRisks">0</strong>
+                    </div>
+
+                </div>
+
+                <p class="explanation">
+                    The scanner checks for common risk patterns in user prompts.
+                    Results are heuristic and may not detect every threat.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Scan History</h2>
+
+                <div id="historyList">
+                    <p class="empty">No scans yet.</p>
+                </div>
+
+                <div class="actions">
+                    <button class="secondary" onclick="clearHistory()">
+                        Clear History
+                    </button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Detection Modules</h2>
+
+                <div class="tags">
+                    <span class="tag">Prompt Injection</span>
+                    <span class="tag">Jailbreak</span>
+                    <span class="tag">Privacy</span>
+                    <span class="tag">Harmful Intent</span>
+                    <span class="tag">Manipulation</span>
+                    <span class="tag">Cybersecurity</span>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    Prompt Safety Reviewer V2 · Local Rule-Based Scanner · HTML / CSS / JavaScript
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
